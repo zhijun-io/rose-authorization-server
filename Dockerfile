@@ -1,10 +1,10 @@
-FROM eclipse-temurin:21-jre-jammy AS builder
+FROM eclipse-temurin:25-jre-jammy AS builder
 WORKDIR /extracted
 ARG JAR_FILE=target/rose-authorization-server.jar
 COPY ${JAR_FILE} app.jar
 RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination extracted
 
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app
 COPY --from=builder /extracted/extracted/dependencies/ ./
 COPY --from=builder /extracted/extracted/spring-boot-loader/ ./
